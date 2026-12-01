@@ -1,0 +1,25 @@
+id;manager;region;amount;expected
+# expected: TOP:<место> — место продажи в topSales по эталонному порогу 50000 (без ограничения количества);
+#           SKIP — сумма ниже порога; ERROR:<фрагмент> — строка не превращается в Sale
+# === Корректные продажи (приложение А методички) ===
+S1;Ivanov;Moscow;150000;TOP:4
+S2;Petrova;SPb;92000;TOP:6
+S3;Ivanov;Moscow;240000;TOP:2
+S4;Lee;Kazan;45000;SKIP
+S5;Petrova;SPb;180000;TOP:3
+S6;Ivanov;Kazan;75000;TOP:7
+S7;Lee;Moscow;310000;TOP:1
+S8;Petrova;Kazan;60000;TOP:8
+# === Пустые строки и комментарии игнорируются ===
+
+# Ivanov: 150000 + 240000 + 75000 = 465000; Petrova: 92000 + 180000 + 60000 = 332000; Lee: 45000 + 310000 = 355000
+# Moscow: 150000 + 240000 + 310000 = 700000 (avg 233333.3); Max: S7 (310000)
+# === Вариант 16, часть А: эталонный порог 50000, граница включается ===
+S9;Orlova;Ufa;50000;TOP:9
+S10;Orlova;Ufa;49999.99;SKIP
+# === Равные суммы: при 92000 у S2 и S11 первым идёт Abramov (thenComparing по manager) ===
+S11;Abramov;SPb;92000;TOP:5
+# === Ошибки строк: не попадают в список продаж ===
+S12;Lee;Kazan;-5;ERROR:amount должен быть > 0
+S13;Lee;Kazan;abc;ERROR:amount не число
+S14;Lee;Kazan;ERROR:ожидается 4 поля

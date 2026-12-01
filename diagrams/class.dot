@@ -1,0 +1,15 @@
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.6, ranksep=0.8];
+node [shape=record, style="filled", fontname="Times New Roman,", fontsize=11, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman,", fontsize=10, color="#555555"];
+
+sc [label="{SelfCheck|- SERVICE : SalesAnalyticsService\l- BASE : List\<Sale\>\l- passed : int\l- failed : int\l|+ main(String[]) : void\l- runUnitChecks() : void\l- runDataChecks() : List\<Sale\>\l- runInteractive(List\<Sale\>) : void\l- parseSale(String[]) : Sale\l- report(String, boolean, String) : void\l}"];
+
+a [label="{SalesAnalyticsService|+ LARGE_DEAL_THRESHOLD = 50000 \{static final\}  (вариант 16, А)\l+ BY_AMOUNT_DESC : Comparator\<Sale\> \{static final\}\l|+ topSales(List\<Sale\>, double min, int limit) : List\<Sale\>\l+ topSales(List\<Sale\>, int limit) : List\<Sale\>  (вариант 16, А)\l+ maxSale(List\<Sale\>) : Optional\<Sale\>\l+ totalsByManager(List\<Sale\>) : Map\<String,Double\>\l+ averageByRegion(List\<Sale\>, String) : double\l+ topSalesByRegion(List\<Sale\>, String, int) : List\<Sale\>  (вариант 16, Б)\l- requireSales(List\<Sale\>) : void\l- requireLimit(int) : void\l}"];
+
+s [label="{«record»\nSale|id : String\lmanager : String\lregion : String\lamount : double\l|+ id(), manager(), region(), amount()\l+ equals(), hashCode(), toString()\l}"];
+
+sc -> a [label="uses", style=dashed, arrowhead=open];
+sc -> s [label="creates", style=dashed, arrowhead=open];
+a -> s [label="processes 0..*", style=dashed, arrowhead=open];
+}
